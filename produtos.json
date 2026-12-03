@@ -1,0 +1,45 @@
+
+[
+    {
+        "item": "Notebook",
+        "cat": "Informática",
+        "valor": 3500.00,
+        "nota": 4.8,
+        "vendas": 150
+    },
+    {
+        "item": "Smartphone",
+        "cat": "Eletrônicos",
+        "valor": 2200.00,
+        "nota": 4.5,
+        "vendas": 320
+    },
+    {
+        "item": "Fone Bluetooth",
+        "cat": "Eletrônicos",
+        "valor": 0,
+        "nota": 4.2,
+        "vendas": 200
+    },
+    {
+        "item": "",
+        "cat": "Informática",
+        "valor": 1800.00,
+        "nota": 4.1,
+        "vendas": 80
+    },
+    {
+        "item": "Teclado Mecânico",
+        "cat": "Informática",
+        "valor": 250.00,
+        "nota": 8.5,
+        "vendas": 90
+    },
+    {
+        "item": "Mouse Sem Fio",
+        "cat": "Informática",
+        "valor": 120.00,
+        "nota": 4.7,
+        "vendas": 450
+    }
+]
