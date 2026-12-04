@@ -3,6 +3,10 @@ import pandas as pd
 
 # Lê o arquivo JSON e transforma em DataFrame
 df = pd.read_json("produtos.json")
+am = pd.read_csv("amazon_produtos.csv") #tabela amazon
+ml = pd.read_excel("mercado_livre_produtos.xlsx") #tabela mercado livre
+sp = pd.read_json("shopee_produtos.json") # tabela shopee
+
 
 # Exibe os primeiros registros
 print(df.head(15))
@@ -28,14 +32,41 @@ df = df.rename(columns={
     "vendas": "quantidade_vendas"
 })
 
+am = am.rename(columns={
+    "product_name": "produto",
+    "category": "categoria",
+    "price": "preco",
+    "rating": "avaliacao",
+    "units_sold": "quantidade_vendas"
+})
+
+ml = ml.rename(columns={
+    "Produto": "produto",
+    "Categoria": "categoria",
+    "Preço": "preco",
+    "Avaliação": "avaliacao",
+    "Vendas": "quantidade_vendas"
+})
+
+sp = sp.rename(columns={
+    "item": "produto",
+    "cat": "categoria",
+    "valor": "preco",
+    "nota": "avaliacao",
+    "vendas": "quantidade_vendas"
+})
+
 # Exibe os novos nomes
-print(df.columns)
+print(df.columns, am.columns, ml.columns, sp.columns)
 
 # Exibe o DataFrame atualizado
 print(df.head())
 
 # Verifica produtos sem nome
 sem_nome = df["produto"] == ""
+none_am = am["produto"] == ""
+none_sp = sp["produto"] == ""
+none_ml = ml["produto"] == ""
 
 # Verifica preços inválidos
 preco_invalido = df["preco"] <= 0
