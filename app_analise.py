@@ -30,25 +30,63 @@ sp = sp.rename(columns={
     "vendas": "quantidade_vendas"
 })
 
-print(am.head(3))
-print(ml.head(3))
-print(sp.head(3))
-
 df_total = pd.concat([am, ml, sp], ignore_index=True)
 
-sem_nome = df_total["produto"] == "" #verificar produtos sem nome
-preco_invalido = df_total["preco"] <= 0 #verificar precos invalidos
 
-avaliacao_invalida = (
-    (df_total["avaliacao"] < 0) |
-    (df_total["avaliacao"] > 5)
-) #verificar avaliacao fora do intervalo (de 0 a 5)
 
-erros = (
-    sem_nome | preco_invalido | avaliacao_invalida
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Filtração de dados
+
+duplicados = df_total[df_total.duplicated()]
+print("itens duplicados", len(duplicados))
+
+preco_negativo = df_total[
+    pd.to_numeric(df_total['preco'], errors='coerce') < 0]
+print("itens com preço negativo: ", len(preco_negativo))
+
+avaliacao_invalida = df_total[
+    (pd.to_numeric(
+        df_total['avaliacao'], errors='coerce') < 0) |
+    (pd.to_numeric(
+        df_total['avaliacao'], errors='coerce') > 5)
+]
+print("avaliacao_invalida",len(avaliacao_invalida))
+
+
+indisponivel = df_total[df_total["preco"].astype(str).str.contains("indisponível", regex=False, na=False)]
+print("indisponivel: ",len(indisponivel))
+
+
+vazio = df_total[df_total["produto"] == '']
+print("vazio", len(vazio))
+
+
+df_invalidos = (duplicados | preco_negativo | avaliacao_invalida | indisponivel | vazio)
+
+validos = df_total.loc[~df_invalidos].copy()
+invalidos = df_total.loc[df_invalidos].copy()
+
+validos.to_csv(
+    "produtos_validos.csv",
+    index=False,
+    encoding="utf-8-sig"
 )
 
-
-rejeitados = df_total.loc[erros].copy()
-
-validados = df_total.loc[~erros].copy()
+invalidos.to_csv(
+    "produtos_invalidos.csv",
+    index=False,
+    encoding="utf-8-sig"
+)

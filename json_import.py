@@ -120,4 +120,3 @@ rejeitados.to_csv(
     encoding="utf-8-sig"
 )
 
-print("Arquivos gerados com sucesso!")
