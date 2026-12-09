@@ -32,22 +32,6 @@ sp = sp.rename(columns={
 
 df_total = pd.concat([am, ml, sp], ignore_index=True)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #Filtração de dados
 
 duplicados = df_total[df_total.duplicated()]
